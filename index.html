@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saacad Dijitaal ah | Digital Clock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Saacad Dijitaal ah</h1>
+      <div class="tools">
+        <button id="formatBtn" class="pill" type="button">24h</button>
+        <button id="themeBtn" class="pill" type="button" aria-label="Switch theme"><i class="fa-solid fa-sun"></i></button>
+      </div>
+    </header>
+
+    <nav aria-label="Features">
+      <button type="button" data-tab="clock" class="active"><i class="fa-solid fa-clock"></i>Clock</button>
+      <button type="button" data-tab="stopwatch"><i class="fa-solid fa-stopwatch"></i>Stopwatch</button>
+      <button type="button" data-tab="timer"><i class="fa-solid fa-hourglass-half"></i>Timer</button>
+      <button type="button" data-tab="alarm"><i class="fa-solid fa-bell"></i>Alarm</button>
+    </nav>
+
+    <section id="clock" class="view active">
+      <div class="display"><span id="time" class="digits"></span><small id="period"></small></div>
+      <div class="bar"><span id="seconds"></span></div>
+      <p id="date" class="sub"></p>
+
+      <h2>World clock</h2>
+      <form id="cityForm" class="row">
+        <select id="citySelect" aria-label="City"></select>
+        <button class="btn"><i class="fa-solid fa-plus"></i>Add city</button>
+      </form>
+      <ul id="cities" class="list"></ul>
+    </section>
+
+    <section id="stopwatch" class="view">
+      <div class="display"><span id="swTime" class="digits">00:00:00.00</span></div>
+      <div class="row center">
+        <button type="button" id="swStart" class="btn">Start</button>
+        <button type="button" id="swLap" class="btn alt" disabled>Lap</button>
+        <button type="button" id="swReset" class="btn alt">Reset</button>
+      </div>
+      <ol id="laps" class="list" reversed></ol>
+    </section>
+
+    <section id="timer" class="view">
+      <div class="display"><span id="tmTime" class="digits">00:05:00</span></div>
+      <div class="bar"><span id="tmBar"></span></div>
+      <div class="row center fields">
+        <label>Hours<input id="tmH" type="number" min="0" max="99" value="0"></label>
+        <label>Minutes<input id="tmM" type="number" min="0" max="59" value="5"></label>
+        <label>Seconds<input id="tmS" type="number" min="0" max="59" value="0"></label>
+      </div>
+      <div class="row center">
+        <button type="button" id="tmStart" class="btn">Start</button>
+        <button type="button" id="tmReset" class="btn alt">Reset</button>
+      </div>
+    </section>
+
+    <section id="alarm" class="view">
+      <form id="alarmForm" class="row">
+        <input id="alarmTime" type="time" required aria-label="Alarm time">
+        <input id="alarmLabel" maxlength="30" placeholder="Label (optional)" aria-label="Alarm label">
+        <button class="btn"><i class="fa-solid fa-plus"></i>Add alarm</button>
+      </form>
+      <p class="hint">Alarms repeat daily and ring while this page is open.</p>
+      <ul id="alarms" class="list"></ul>
+    </section>
+  </main>
+
+  <dialog id="ringer">
+    <i class="fa-solid fa-bell"></i>
+    <p id="ringText"></p>
+    <button type="button" id="stopRing" class="btn">Stop</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
